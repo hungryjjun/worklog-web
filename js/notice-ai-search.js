@@ -2,7 +2,7 @@
 // notice-list.js의 goToList, readListParams, DEFAULT_PAGE, DEFAULT_SEARCH_TYPE를 사용하므로 그 뒤에 로드합니다.
 
 const AI_FAILURE_MESSAGE = "AI 응답을 받지 못했습니다. 잠시 후 다시 시도해 주세요.";
-const AI_BUTTON_TEXT = "AI로 찾기";
+const AI_BUTTON_TEXT = "AI 검색";
 const AI_SEARCHING_TEXT = "찾는 중...";
 
 // 서버 condition.period 값 → 화면 표시
@@ -146,6 +146,10 @@ function hideAiMessage() {
 
 aiSearchForm.addEventListener("submit", (event) => {
   event.preventDefault(); // 폼의 기본 동작인 페이지 이동(새로고침)을 막습니다.
+  // 묻기 모드는 notice-ai-answer.js가 같은 submit을 받아 처리합니다.
+  if (aiSearchForm.elements.aiMode.value !== "find") {
+    return;
+  }
   searchWithAi();
 });
 

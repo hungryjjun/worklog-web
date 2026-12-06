@@ -41,16 +41,34 @@
     </form>
     <p id="noticeSearchError" class="form-error search-error" role="alert" hidden></p>
 
-    <!-- AI가 질문에서 검색 조건을 뽑아 위 검색창에 채운 뒤 일반 검색을 실행합니다. -->
+    <!-- 찾기: AI가 질문에서 검색 조건을 뽑아 위 검색창에 채운 뒤 일반 검색을 실행합니다. (notice-ai-search.js)
+         묻기: AI가 공지 본문을 근거로 답한 내용을 아래 답변 영역에 보여줍니다. (notice-ai-answer.js) -->
     <form id="noticeAiSearchForm" class="search-form" novalidate>
       <span class="ai-search-icon" aria-hidden="true">🤖</span>
-      <label for="noticeAiQuestion" class="visually-hidden">AI에게 찾을 공지 질문</label>
+      <fieldset class="ai-mode">
+        <legend class="visually-hidden">AI 검색 방식</legend>
+        <label><input type="radio" name="aiMode" value="find" checked> 찾기</label>
+        <label><input type="radio" name="aiMode" value="ask"> 묻기</label>
+      </fieldset>
+      <label for="noticeAiQuestion" class="visually-hidden">AI에게 할 질문</label>
       <input type="text" id="noticeAiQuestion" class="form-control search-keyword"
-             maxlength="200" placeholder="예: 올해 인사 공지 중 휴가 관련 글 찾아줘">
-      <button type="submit" id="noticeAiSearchButton" class="button">AI로 찾기</button>
+             maxlength="200" placeholder="예: 올해 인사 공지 보여줘">
+      <button type="submit" id="noticeAiSearchButton" class="button">AI 검색</button>
     </form>
     <!-- "이렇게 이해했어요"와 오류 안내를 함께 씁니다. aria-live로 스크린리더가 바뀐 문구를 읽습니다. -->
     <p id="noticeAiSearchMessage" class="ai-search-message" aria-live="polite" hidden></p>
+
+    <!-- 묻기 결과입니다. 기다리는 중·안내·오류는 상태 문구에, 답변과 근거 공지는 그 아래에 보여줍니다. -->
+    <div id="noticeAiAnswer" class="ai-answer" aria-live="polite" hidden>
+      <p id="noticeAiAnswerStatus" class="ai-answer-status" hidden></p>
+      <div id="noticeAiAnswerResult" hidden>
+        <p class="ai-answer-text"><strong>답변:</strong> <span id="noticeAiAnswerText"></span></p>
+        <div id="noticeAiAnswerSources" class="ai-answer-sources">
+          <span>근거 공지:</span>
+          <ul id="noticeAiAnswerSourceList" class="ai-answer-source-list"></ul>
+        </div>
+      </div>
+    </div>
 
     <div class="list-toolbar">
       <p id="noticeRangeText" class="list-range" hidden></p>
@@ -139,6 +157,7 @@
   <script src="js/common.js"></script>
   <script src="js/notice-list.js"></script>
   <script src="js/notice-ai-search.js"></script>
+  <script src="js/notice-ai-answer.js"></script>
   <script src="js/notice-create.js"></script>
 </body>
 </html>
