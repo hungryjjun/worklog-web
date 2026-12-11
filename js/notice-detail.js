@@ -82,4 +82,5 @@ function showMessage(text) {
 }
 
 document.getElementById("closeButton").addEventListener("click", closeDetail);
+requireLogin(); // 메뉴바가 없는 팝업이라 layout.js 대신 직접 로그인을 확인합니다. (api.js)
 loadNotice();

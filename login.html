@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>로그인</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<!-- auth-pending: 이미 로그인했는지 확인할 때까지 숨깁니다. 로그인한 사람에게 폼이 잠깐 보이지 않게 합니다. (login.js) -->
+<body class="auth-pending">
+  <main class="login">
+    <h1 class="login-title">Worklog</h1>
+
+    <!-- 로그인 버튼 클릭과 입력칸 Enter를 submit 하나로 처리합니다. 안내 문구를 직접 보여주려고 기본 검증은 끕니다. -->
+    <form id="loginForm" class="login-form" novalidate>
+      <div class="form-field">
+        <label for="loginEmpNo">사번</label>
+        <!-- maxlength는 서버 LoginRequest의 @Size와 같은 값입니다. -->
+        <input type="text" id="loginEmpNo" class="form-control" maxlength="20" autocomplete="username">
+      </div>
+
+      <div class="form-field">
+        <label for="loginPassword">비밀번호</label>
+        <input type="password" id="loginPassword" class="form-control" maxlength="100" autocomplete="current-password">
+      </div>
+
+      <p id="loginError" class="form-error login-error" role="alert" hidden></p>
+
+      <button type="submit" id="loginButton" class="button button-primary login-button">로그인</button>
+    </form>
+  </main>
+
+  <!-- 순서 중요: 뒤의 파일이 앞 파일의 상수와 함수를 사용합니다. -->
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

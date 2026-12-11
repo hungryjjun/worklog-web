@@ -3,6 +3,7 @@
 // fetch에는 전역 설정이 없으므로 함수 하나에 모았습니다.
 
 const LOGIN_PAGE = "login.html";
+const DASHBOARD_PAGE = "index.html";
 const CSRF_COOKIE_NAME = "XSRF-TOKEN";
 const CSRF_HEADER_NAME = "X-XSRF-TOKEN";
 const CSRF_METHODS = ["POST", "PUT", "DELETE"];
@@ -43,6 +44,43 @@ async function apiFetch(path, { method = "GET", body, headers = {}, redirectOnUn
 
   return response;
 }
+
+// 로그인한 사람 { empNo, name, role }을 돌려줍니다. 화면을 열 때 부릅니다. (layout.js, notice-detail.js, index.js)
+// - 200: body의 auth-pending을 떼서 화면을 보여 줍니다.
+// - 401: apiFetch가 로그인 화면으로 보냅니다. 이 Promise는 끝나지 않으므로 화면은 숨긴 채로 이동합니다.
+// - 그 밖의 오류(서버 꺼짐 등): 화면을 보여 주고 null을 돌려줍니다. 각 화면이 원래 쓰던 오류 문구를 띄웁니다.
+// 처음 부를 때의 Promise를 저장해 두어, 여러 파일이 불러도 /auth/me 요청은 한 번만 나갑니다.
+let loginUserPromise = null;
+
+function requireLogin() {
+  if (loginUserPromise === null) {
+    loginUserPromise = loadLoginUser();
+  }
+  return loginUserPromise;
+}
+
+async function loadLoginUser() {
+  try {
+    const response = await apiFetch("/auth/me");
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+    return await response.json();
+  } catch (error) {
+    console.error("로그인 사용자 확인 실패:", error);
+    return null;
+  } finally {
+    document.body.classList.remove("auth-pending");
+  }
+}
+
+// 뒤로가기·앞으로가기 때 브라우저가 저장해 둔 화면(bfcache)을 꺼내면 스크립트가 다시 돌지 않습니다.
+// 그러면 로그아웃한 뒤 뒤로가기로 공지 화면이 그대로 보이므로, 그때는 새로고침해서 로그인을 다시 확인합니다.
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) {
+    location.reload();
+  }
+});
 
 function isLoginPage() {
   return location.pathname.endsWith(`/${LOGIN_PAGE}`);
