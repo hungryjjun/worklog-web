@@ -16,7 +16,7 @@ async function loadNotice() {
   showMessage("불러오는 중입니다...");
 
   try {
-    const response = await fetch(`${API_BASE_URL}/notices/${noticeSeq}`);
+    const response = await apiFetch(`/notices/${noticeSeq}`);
 
     if (response.status === 404) {
       showMessage(NOT_FOUND_MESSAGE);

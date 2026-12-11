@@ -48,9 +48,9 @@ async function askAi() {
 
   try {
     // $.ajax({ type: "POST", contentType: "application/json", data: JSON.stringify(...) })와 같습니다.
-    const response = await fetch(`${API_BASE_URL}/notices/ai-answer`, {
+    // Content-Type: application/json은 apiFetch가 붙입니다.
+    const response = await apiFetch("/notices/ai-answer", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ question }),
     });
 

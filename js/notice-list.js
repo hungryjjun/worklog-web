@@ -174,7 +174,7 @@ async function loadNotices() {
   const requestId = ++latestRequestId;
 
   try {
-    const response = await fetch(`${API_BASE_URL}/notices${buildApiQuery(listParams)}`);
+    const response = await apiFetch(`/notices${buildApiQuery(listParams)}`);
 
     // $.ajax와 달리 fetch는 400/500에서 오류를 던지지 않아 직접 확인합니다.
     if (!response.ok) {

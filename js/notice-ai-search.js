@@ -39,10 +39,9 @@ async function searchWithAi() {
 
   try {
     // $.ajax({ type: "POST", contentType: "application/json", data: JSON.stringify(...) })와 같습니다.
-    // fetch는 객체를 알아서 JSON으로 바꾸지 않으므로 body와 Content-Type을 직접 지정합니다.
-    const response = await fetch(`${API_BASE_URL}/notices/ai-search`, {
+    // Content-Type: application/json은 apiFetch가 붙입니다.
+    const response = await apiFetch("/notices/ai-search", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ question }),
     });
 

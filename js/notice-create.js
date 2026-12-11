@@ -79,9 +79,9 @@ async function saveNotice(event) {
   saveButton.disabled = true; // 더블클릭으로 인한 중복 등록을 막습니다.
 
   try {
-    const response = await fetch(`${API_BASE_URL}/notices`, {
+    // Content-Type: application/json은 apiFetch가 붙입니다.
+    const response = await apiFetch("/notices", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         category: categoryInput.value,
         title: titleInput.value.trim(),
